@@ -1,0 +1,1302 @@
+body {
+  padding-top: 80px;
+}
+body {
+  text-align: center;
+  font-family: "Roboto Slab", serif;
+}
+
+/* The tile rows and key rows are flex boxes, so they need their own centering */
+.row,
+.key-row {
+  justify-content: center;
+}
+.tile{
+    border: 2px solid grey;
+    width: 60px;
+    height: 60px;
+    font-size: 26px;
+    font-weight: bold;
+    font-family: "Libre Franklin", Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.row{
+    display: flex;
+    gap: 5px;
+    width: fit-content;
+    margin: 0 auto 5px;
+    position: relative;
+ }
+
+.tile.correct{
+    background:#3ecf8e;
+    border-color: #3ecf8e;
+     color: #0c1f16;
+}
+.tile.present{
+     background: #f0c048;
+  border-color: #f0c048;
+  color: #17193a;
+}
+.tile.absent {
+  background: #69719e;
+  border-color: #69719e;
+  color: #edeff7;
+}
+#keyboard {
+  margin-top: 20px;
+}
+.key-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+#keyboard button {
+  height: 50px;
+  min-width: 36px;
+  padding: 0 10px;
+  font-size: 16px;
+  font-weight: bold;
+  font-family: "Libre Franklin", Arial, sans-serif;
+  border: none;
+  border-radius: 6px;
+  background: #d3d6da;
+  cursor: pointer;
+}
+#keyboard button:hover {
+  background: #b9bcc2;
+}
+#keyboard button.correct {
+  background: #3ecf8e;
+  color: #0c1f16;
+}
+
+#keyboard button.present {
+  background: #f0c048;
+  color: #17193a;
+}
+
+#keyboard button.absent {
+  background: #69719e;
+  color: #edeff7;
+}
+.answer-item {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  bottom: 0;
+  margin-left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-weight: bold;
+}
+
+.answer-button {
+  padding: 0.25em 0.7em;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 12px;
+  background: #5cdb95;
+  border: 3px solid black;
+  border-radius: 0.4em;
+  box-shadow: 0.1em 0.1em;
+  cursor: pointer;
+}
+
+.answer-button:hover {
+  transform: translate(-0.05em, -0.05em);
+  box-shadow: 0.15em 0.15em;
+}
+
+.answer-button:active {
+  transform: translate(0.05em, 0.05em);
+  box-shadow: 0.05em 0.05em;
+}
+
+.meaning {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 300px;
+  margin-top: 6px;
+  padding: 12px 20px;
+  background: #f1f2f4;
+  border-radius: 14px;
+  text-align: left;
+  white-space: normal;
+  font-weight: normal;
+  z-index: 5;
+}
+
+/* Safety rule: the hidden attribute must always win */
+[hidden] {
+  display: none;
+}
+#streak {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  width: 150px;
+  margin: 0;
+  padding: 0.5rem 1rem;
+  box-sizing: border-box;
+  transform: rotate(5deg);
+  transform-origin: center;
+  font-family: "Roboto Slab", serif;
+  font-size: 15px;
+  background: #f1f5f8;
+  border: 2px solid #494a4b;
+  border-radius: 5px;
+  box-shadow: 0 3px 0 #5cdb95, 0 5px 0 #494a4b;
+}
+#streak:empty {
+  display: none;
+}
+
+/* From Uiverse.io by dopekid_9309 */
+#side-panel {
+  --primary-color: #f1f5f8;
+  --secondary-color: #494a4b;
+  --text-color: #494a4b;
+  --accent-color: #5cdb95;
+  --panel-color: #f1f5f8;
+  --shadow-color: rgba(0, 0, 0, 0.75);
+
+  position: fixed;
+  top: 100px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  text-align: left;
+}
+
+#side-panel h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.comic-brutal-button {
+  position: relative;
+  display: inline-block;
+  width: 118px;
+  height: 40px;
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  transform: rotate(-2deg);
+  transform-origin: center;
+  transition: transform 0.15s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.comic-button-inner {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--primary-color);
+  color: var(--text-color);
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 0;
+  z-index: 3;
+  overflow: hidden;
+  transform: skew(-3deg, 1deg);
+  transition: transform 0.15s cubic-bezier(0.22, 0.61, 0.36, 1);
+  clip-path: polygon(
+    0% 10%,
+    3% 0%,
+    97% 0%,
+    100% 10%,
+    100% 90%,
+    97% 100%,
+    3% 100%,
+    0% 90%
+  );
+}
+
+.comic-button-text {
+  position: relative;
+  font-weight: 900;
+  font-size: 1.2em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  z-index: 5;
+  color: var(--text-color);
+  text-shadow:
+    0.05em 0.05em 0 var(--panel-color),
+    -0.05em -0.05em 0 var(--panel-color),
+    0.05em -0.05em 0 var(--panel-color),
+    -0.05em 0.05em 0 var(--panel-color);
+  transform: rotate(2deg);
+}
+
+.comic-button-frame {
+  position: absolute;
+  top: -0.3em;
+  left: -0.3em;
+  right: -0.3em;
+  bottom: -0.3em;
+  background-color: var(--accent-color);
+  border: 0.15em solid var(--text-color);
+  z-index: 1;
+  transition: transform 0.15s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.comic-button-shadow {
+  position: absolute;
+  top: 0.4em;
+  left: 0.4em;
+  right: -0.4em;
+  bottom: -0.4em;
+  background-color: var(--shadow-color);
+  z-index: 0;
+  transition: all 0.15s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Halftone effect using CSS */
+.comic-halftone-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+    circle at 30% 30%,
+    rgba(0, 0, 0, 0.2) 0.1em,
+    transparent 0.1em
+  );
+  background-size: 0.5em 0.5em;
+  background-position: 0 0;
+  opacity: 0.3;
+  z-index: 2;
+  mix-blend-mode: multiply;
+}
+
+/* Ink splatter effect using CSS gradients */
+.comic-ink-splatter {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  background: radial-gradient(
+      circle at 20% 30%,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(0, 0, 0, 0.08) 20%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 70% 65%,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(0, 0, 0, 0.08) 25%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 40% 50%,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(0, 0, 0, 0.08) 30%,
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(0, 0, 0, 0.15) 0%,
+      rgba(0, 0, 0, 0.08) 15%,
+      transparent 40%
+    );
+}
+
+/* Button hover state */
+.comic-brutal-button:hover {
+  transform: rotate(-1deg) scale(1.05);
+}
+
+.comic-brutal-button:hover .comic-button-inner {
+  transform: skew(-5deg, 2deg);
+  background-color: var(--secondary-color);
+}
+
+.comic-brutal-button:hover .comic-button-text {
+  color: var(--panel-color);
+  text-shadow:
+    0.05em 0.05em 0 var(--text-color),
+    -0.05em -0.05em 0 var(--text-color),
+    0.05em -0.05em 0 var(--text-color),
+    -0.05em 0.05em 0 var(--text-color);
+}
+
+.comic-brutal-button:hover .comic-button-shadow {
+  transform: translate(0.2em, 0.2em);
+}
+
+.comic-brutal-button:hover .comic-ink-splatter {
+  opacity: 1;
+}
+
+/* Button focus state */
+.comic-brutal-button:focus {
+  outline: none;
+}
+
+.comic-brutal-button:focus .comic-button-frame {
+  border-color: var(--secondary-color);
+}
+
+/* Button active state */
+.comic-brutal-button:active {
+  transform: rotate(0) scale(0.98);
+}
+
+.comic-brutal-button:active .comic-button-inner {
+  transform: skew(0, 0);
+}
+
+.comic-brutal-button:active .comic-button-shadow {
+  transform: translate(0.1em, 0.1em);
+}
+
+/* Comic burst animation */
+@keyframes comic-burst {
+  0% {
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.comic-brutal-button:active .comic-button-text {
+  animation: comic-burst 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Add comic-style border on focus */
+@keyframes comic-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.comic-brutal-button:focus::after {
+  content: "";
+  position: absolute;
+  top: -0.5em;
+  left: -0.5em;
+  right: -0.5em;
+  bottom: -0.5em;
+  border: 0.15em dashed var(--text-color);
+  z-index: 0;
+  animation: comic-dash 1s linear infinite;
+  pointer-events: none;
+}
+
+/* Additional brutalist comic book elements */
+.comic-brutal-button::before {
+  content: "";
+  position: absolute;
+  top: 0.4em;
+  left: 0.8em;
+  width: 1em;
+  height: 1em;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.comic-brutal-button:hover::before {
+  opacity: 0.7;
+}
+
+/* Action lines on click */
+@keyframes comic-action-lines {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+}
+
+.comic-brutal-button:active::before {
+  content: "";
+  position: absolute;
+  top: -1em;
+  left: -1em;
+  right: -1em;
+  bottom: -1em;
+  background-image: radial-gradient(var(--text-color) 0%, transparent 70%),
+    repeating-conic-gradient(
+      transparent 0%,
+      transparent 5%,
+      var(--text-color) 5%,
+      var(--text-color) 6%
+    );
+  opacity: 0;
+  z-index: 6;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  animation: comic-action-lines 0.5s ease-out forwards;
+}
+
+/* Small message above the board, in the top bar between the menu button and the toggle (win, lose, daily, not a real guess) */
+#message {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  width: fit-content;
+  max-width: calc(100% - 440px);
+  height: 72px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  line-height: 1.3;
+  font-family: "Roboto Slab", serif;
+  font-size: 15px;
+  font-weight: bold;
+  color: #494a4b;
+  pointer-events: none;
+  user-select: none;
+  animation: message-life 2.5s ease forwards;
+}
+
+/* No text means no message */
+#message:empty {
+  display: none;
+}
+
+/* Messages that stay until the next one (tournament) only fade in */
+#message.stay {
+  animation-name: message-in;
+  animation-duration: 0.25s;
+}
+
+/* Yellow highlighter on the highlighted part of the text only */
+#message mark {
+  color: inherit;
+  padding: 0 0.25em;
+  border-radius: 0.5rem;
+  background: rgba(255, 225, 0, 0.5);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+@keyframes message-life {
+  0% {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+  10% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes message-in {
+  0% {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.menu-open {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 30;
+  padding: 6px 14px;
+  font-size: 22px;
+  font-weight: 900;
+  background: #ffffff;
+  color: #000000;
+  border: 3px solid black;
+  border-radius: 0.4em;
+  box-shadow: 0.1em 0.1em #888888;
+  cursor: pointer;
+}
+
+.menu-open:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* The dark layer behind the open menu */
+#menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 40;
+}
+
+/* The menu itself: slides in over the whole left side */
+#side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 320px;
+  max-width: 85vw;
+  box-sizing: border-box;
+  padding: 100px 24px 24px;
+  background: #ffffff;
+  border-right: 3px solid black;
+  text-align: left;
+  z-index: 50;
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+}
+
+#side-menu.open {
+  transform: translateX(0);
+}
+
+#side-menu h2 {
+  margin: 0 0 80px 0;
+}
+
+.menu-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  padding: 4px 10px;
+  font-size: 18px;
+  font-weight: 900;
+  background: #ffffff;
+  color: #000000;
+  border: 3px solid black;
+  border-radius: 0.4em;
+  cursor: pointer;
+}
+
+.menu-close:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+/* From Uiverse.io by wilsondesouza */
+.example-2 {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.example-2 .icon-content {
+  margin: 0 10px;
+  position: relative;
+}
+.example-2 .icon-content .tooltip {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 5px;
+  opacity: 0;
+  visibility: hidden;
+  font-size: 14px;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+.example-2 .icon-content:hover .tooltip {
+  opacity: 1;
+  visibility: visible;
+  top: -50px;
+}
+.example-2 .icon-content a {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  color: #4d4d4d;
+  background-color: #fff;
+  transition: all 0.3s ease-in-out;
+}
+.example-2 .icon-content a:hover {
+  box-shadow: 3px 2px 45px 0px rgb(0 0 0 / 12%);
+}
+.example-2 .icon-content a svg {
+  position: relative;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+}
+.example-2 .icon-content a:hover {
+  color: white;
+}
+.example-2 .icon-content a .filled {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background-color: #000;
+  transition: all 0.3s ease-in-out;
+}
+.example-2 .icon-content a:hover .filled {
+  height: 100%;
+}
+
+.example-2 .icon-content a[data-social="github"] .filled,
+.example-2 .icon-content a[data-social="github"] ~ .tooltip {
+  background-color: #24262a;
+}
+.example-2 .icon-content a[data-social="discord"] .filled,
+.example-2 .icon-content a[data-social="discord"] ~ .tooltip {
+  background-color: #5865f2;
+}
+.example-2 .icon-content a[data-social="facebook"] .filled,
+.example-2 .icon-content a[data-social="facebook"] ~ .tooltip {
+  background-color: #1877f2;
+}
+
+/* Top bar: a thin strip line under the header, like the NYT Wordle */
+#top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  background: #ffffff;
+  border-bottom: 1px solid #d3d6da;
+}
+
+/* From Uiverse.io by aymenthedeveloper */
+.toggle-btn {
+  --bg: #e8e8e8;
+  --fg: #212121;
+  background-color: var(--bg);
+  border-radius: 10px;
+  --dimensions: 50px;
+  width: var(--dimensions);
+  height: var(--dimensions);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* Top right, to the left of the streak box */
+#theme-toggle {
+  position: fixed;
+  top: 11px;
+  right: 180px;
+  z-index: 30;
+}
+
+.toggle-btn .main-circle {
+  --dimensions: 20px;
+  width: var(--dimensions);
+  height: var(--dimensions);
+  background-color: var(--fg);
+  border-radius: 50%;
+  position: absolute;
+  transition: transform 0.4s ease 0.2s;
+}
+
+.toggle-btn .main-circle::after {
+  content: "";
+  background-color: var(--bg);
+  border-radius: 50%;
+  --dimensions: 15px;
+  width: var(--dimensions);
+  height: var(--dimensions);
+  position: absolute;
+  top: 1px;
+  right: -1px;
+  transform-origin: right top;
+  transform: scale(0);
+  transition: transform 0.4s ease 0.2s;
+}
+
+.toggle-btn .sun-rays {
+  display: grid;
+  place-items: center;
+  transition: transform 0.4s ease 0.2s;
+}
+
+.toggle-btn .sun-rays,
+.toggle-btn .sun-rays::after,
+.toggle-btn .sun-rays::before {
+  --width: 3px;
+  --height: 6px;
+  width: var(--width);
+  height: var(--height);
+  background-color: var(--fg);
+  position: absolute;
+  box-shadow: 0 16px 0 var(--fg), 0 -16px 0 var(--fg);
+}
+
+.toggle-btn .sun-rays::after {
+  content: "";
+  transform: rotate(120deg);
+}
+
+.toggle-btn .sun-rays::before {
+  content: "";
+  transform: rotate(240deg);
+}
+
+/* Dark mode is on: the sun turns into the moon */
+body.dark .toggle-btn {
+  --bg: #212121;
+  --fg: #e8e8e8;
+}
+
+body.dark .toggle-btn .main-circle {
+  transform: scale(1.2);
+}
+
+body.dark .toggle-btn .main-circle::after {
+  transform: scale(1);
+}
+
+body.dark .toggle-btn .sun-rays {
+  transition: transform 0.4s;
+  transform: scale(0);
+}
+
+/* Dark mode colors */
+body.dark {
+  background: #121213;
+  color: #ffffff;
+}
+
+body.dark #top-bar {
+  background: #121213;
+  border-bottom-color: #3a3a3c;
+}
+
+body.dark .tile:not(.correct):not(.present):not(.absent) {
+  border-color: #3a3a3c;
+}
+
+body.dark #keyboard button:not(.correct):not(.present):not(.absent) {
+  background: #818384;
+  color: #ffffff;
+}
+
+body.dark #keyboard button:not(.correct):not(.present):not(.absent):hover {
+  background: #6e6f70;
+}
+
+body.dark .meaning {
+  background: #2b2b2d;
+}
+
+body.dark #streak {
+  background: #2b2b2d;
+  color: #ffffff;
+  border-color: #818384;
+  box-shadow: 0 3px 0 #5cdb95, 0 5px 0 #818384;
+}
+
+body.dark #side-panel {
+  --primary-color: #2b2b2d;
+  --secondary-color: #f1f5f8;
+  --text-color: #f1f5f8;
+  --panel-color: #2b2b2d;
+  --shadow-color: rgba(255, 255, 255, 0.25);
+}
+
+body.dark .menu-open {
+  background: #121213;
+  color: #ffffff;
+  border-color: #818384;
+}
+
+body.dark .menu-open:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+body.dark #side-menu {
+  background: #1d1d1f;
+  border-right-color: #3a3a3c;
+}
+
+body.dark .menu-close {
+  background: #1d1d1f;
+  color: #ffffff;
+  border-color: #818384;
+}
+
+body.dark .menu-close:hover {
+  background: #ffffff;
+  color: #000000;
+}
+
+body.dark .example-2 .icon-content a {
+  background-color: #2b2b2d;
+  color: #e8e8e8;
+}
+
+body.dark #message {
+  color: #f1f5f8;
+}
+
+/* ---------- Tournament choice: small, in the top bar like the message above the board ---------- */
+
+/* Invisible layer that closes the choice when you click anywhere else */
+#choice-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+
+#tournament-choice {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 61;
+  width: fit-content;
+  max-width: calc(100% - 440px);
+  height: 72px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  animation: message-in 0.25s ease;
+}
+
+/* A display rule above would beat the general [hidden] rule, so hidden needs its own here */
+#tournament-choice[hidden] {
+  display: none;
+}
+
+/* The message and the choice share the same spot, so the message waits while the choice is open */
+#tournament-choice:not([hidden]) ~ #message {
+  visibility: hidden;
+}
+
+.doodle-container {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.doodle-title {
+  font-family: "Roboto Slab", serif;
+  font-size: 15px;
+  font-weight: bold;
+  color: #494a4b;
+}
+
+.doodle-icon-content {
+  margin: 0;
+}
+
+.doodle-link {
+  display: block;
+  padding: 4px 12px;
+  text-decoration: none;
+  font-family: "Roboto Slab", serif;
+  font-size: 14px;
+  font-weight: 900;
+  border: 2px solid #494a4b;
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 #494a4b;
+  transition: translate 0.15s ease, box-shadow 0.15s ease;
+}
+
+.link-five {
+  background-color: #3ecf8e;
+  color: #0c1f16;
+}
+.link-ten {
+  background-color: #69719e;
+  color: #edeff7;
+}
+.link-join {
+  background-color: #f0c048;
+  color: #17193a;
+}
+
+.doodle-link:hover {
+  translate: -1px -1px;
+  box-shadow: 3px 3px 0 #494a4b;
+}
+
+.doodle-link:active {
+  translate: 1px 1px;
+  box-shadow: 1px 1px 0 #494a4b;
+}
+
+body.dark .doodle-title {
+  color: #f1f5f8;
+}
+
+body.dark .doodle-link {
+  border-color: #818384;
+  box-shadow: 2px 2px 0 #818384;
+}
+
+body.dark .doodle-link:hover {
+  box-shadow: 3px 3px 0 #818384;
+}
+
+body.dark .doodle-link:active {
+  box-shadow: 1px 1px 0 #818384;
+}
+
+/* ---------- Right side in tournament mode: name box on top, leaderboard below ---------- */
+
+#right-panel {
+  position: fixed;
+  top: 100px;
+  right: 30px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-height: calc(100vh - 116px);
+}
+
+/* A display rule above would beat the general [hidden] rule, so hidden needs its own here */
+#right-panel[hidden],
+#name-box[hidden] {
+  display: none;
+}
+
+/* Name box: flat, in the green of the game */
+.name-box {
+  width: 310px;
+  box-sizing: border-box;
+  translate: -6px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: #5cdb95;
+  border: 3px solid #000000;
+  font-family: "Roboto Slab", serif;
+  text-align: left;
+}
+
+.name-box__title {
+  font-size: 12px;
+  font-weight: 900;
+  color: #000000;
+}
+
+.name-box__input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 8px;
+  border: 2px solid #000000;
+  border-radius: 0;
+  outline: 0;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  color: #000000;
+  caret-color: #000000;
+}
+
+.name-box__input::placeholder {
+  color: #8a8a8a;
+  font-weight: 600;
+}
+
+.name-box__input:focus {
+  background: #fff7c2;
+}
+
+/* Leaderboard: the same flat green, with one white bar per player like the name field */
+.leaderboard {
+  width: 310px;
+  box-sizing: border-box;
+  translate: -6px 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  background: #ffffff;
+  border: none;
+  font-family: "Roboto Slab", serif;
+  text-align: left;
+}
+
+.leaderboard__head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.leaderboard__title {
+  font-size: 12px;
+  font-weight: 900;
+  color: #000000;
+}
+
+.leaderboard__refresh {
+  padding: 2px 8px;
+  border: 2px solid #000000;
+  border-radius: 0;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  color: #000000;
+  cursor: pointer;
+}
+
+/* The column titles and the rows share the same columns: rank, name, solved, guesses, time */
+.leaderboard__columns,
+.leaderboard__row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 40px 48px 34px;
+  column-gap: 4px;
+  align-items: center;
+}
+
+.leaderboard__columns {
+  flex-shrink: 0;
+  padding: 0 10px;
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #000000;
+}
+
+.leaderboard__column,
+.leaderboard__stat {
+  text-align: center;
+}
+
+.leaderboard__column--name {
+  grid-column: 2;
+  text-align: left;
+}
+
+.leaderboard__list {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+.leaderboard__row {
+  flex-shrink: 0;
+  padding: 4px 8px;
+  border: 2px solid #000000;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  color: #000000;
+}
+
+/* Your own rows light up in the same pale yellow as the name field */
+.leaderboard__row--me {
+  background: #fff7c2;
+}
+
+.leaderboard__rank {
+  font-weight: 900;
+}
+
+.leaderboard__name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.leaderboard__stat {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.leaderboard__empty {
+  padding: 5px 8px;
+  border: 2px solid #000000;
+  background: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  color: #8a8a8a;
+}
+
+/* Dark mode: dark panels with the green kept as the border and highlight */
+body.dark .name-box,
+body.dark .leaderboard {
+  background: #1d1d1f;
+  border-color: #5cdb95;
+}
+
+body.dark .leaderboard {
+  background: #121213;
+}
+
+body.dark .name-box__title,
+body.dark .leaderboard__title {
+  color: #ffffff;
+}
+
+body.dark .name-box__input {
+  border-color: #818384;
+  background: #121213;
+  color: #ffffff;
+  caret-color: #ffffff;
+}
+
+body.dark .name-box__input::placeholder {
+  color: #818384;
+}
+
+body.dark .name-box__input:focus {
+  border-color: #5cdb95;
+  background: #121213;
+}
+
+body.dark .leaderboard__refresh {
+  border-color: #818384;
+  background: #121213;
+  color: #ffffff;
+}
+
+body.dark .leaderboard__columns {
+  color: #c8c5bc;
+}
+
+body.dark .leaderboard__row {
+  border-color: #818384;
+  background: #2b2b2d;
+  color: #ffffff;
+}
+
+body.dark .leaderboard__row--me {
+  border-color: #5cdb95;
+  background: #1f3d2d;
+}
+
+body.dark .leaderboard__empty {
+  border-color: #818384;
+  background: #2b2b2d;
+  color: #a5a29a;
+}
+
+/* Narrow screens: the panel goes under the keyboard instead of floating on the right */
+@media (max-width: 1200px) {
+  #right-panel {
+    position: static;
+    width: fit-content;
+    max-height: none;
+    margin: 30px auto;
+  }
+}
+
+/* Join box: sits in the top bar, same spot as the tournament choice */
+#join-box {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 61;
+  width: fit-content;
+  max-width: calc(100% - 440px);
+  height: 72px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  animation: message-in 0.25s ease;
+}
+
+#join-box[hidden] {
+  display: none;
+}
+
+#join-box:not([hidden]) ~ #message {
+  visibility: hidden;
+}
+
+#join-box .name-box__input {
+  width: 110px;
+  text-transform: uppercase;
+}
+
+/* Room code box: the input looks like one leaderboard row */
+#code-box .name-box__input {
+  padding: 4px 8px;
+  font-size: 13px;
+}
+
+body.dark #code-box .name-box__input {
+  background: #2b2b2d;
+}
+
+/* ---------- Custom word picture in the meaning panel, with its caption below ---------- */
+
+/* Picture with its caption below, centered in the meaning panel */
+.meaning-image-frame {
+  margin: 8px 0 0;
+  text-align: center;
+}
+
+/* Custom word picture: fits inside the meaning panel like the text does */
+.meaning-image {
+  display: block;
+  max-width: 100%;
+  max-height: 300px;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+}
+
+/* "you and me" under the picture: plain text, just font and alignment */
+.meaning-caption {
+  margin-top: 6px;
+  font-family: "Roboto Slab", serif;
+  font-size: 13px;
+  text-align: center;
+}
