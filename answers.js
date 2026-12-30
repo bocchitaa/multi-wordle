@@ -2314,6 +2314,5 @@ const ANSWER_WORDS = [
 "ZEBRA",
 "ZESTY",
 "ZONAL",
-"RSHAD",
 "AJRAF"
 ];

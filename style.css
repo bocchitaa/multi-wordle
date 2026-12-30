@@ -42,9 +42,9 @@ body {
   color: #17193a;
 }
 .tile.absent {
-  background: #69719e;
-  border-color: #69719e;
-  color: #edeff7;
+  background: #787c7e;
+  border-color: #787c7e;
+  color: #ffffff;
 }
 #keyboard {
   margin-top: 20px;
@@ -80,8 +80,8 @@ body {
 }
 
 #keyboard button.absent {
-  background: #69719e;
-  color: #edeff7;
+  background: #787c7e;
+  color: #ffffff;
 }
 .answer-item {
   position: absolute;
@@ -808,6 +808,11 @@ body.dark #top-bar {
 }
 
 body.dark .tile:not(.correct):not(.present):not(.absent) {
+  border-color: #3a3a3c;
+}
+
+body.dark .tile.absent {
+  background: #3a3a3c;
   border-color: #3a3a3c;
 }
 

@@ -1,8 +1,4 @@
 const CUSTOM_MEANINGS = {
-  RSHAD: [
-    { partOfSpeech: "The love of my life", definition: "Wuthering Waves dalal." },
-    { partOfSpeech: "To do", definition: "Be loving, but don't let him catch you playing Genshin Impact." }
-  ],
   AJRAF: [
     { partOfSpeech: "Asshole", definition: "Worst ML player you'll encounter." }
   ],

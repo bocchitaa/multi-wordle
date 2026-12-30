@@ -10656,6 +10656,5 @@ const GUESS_WORDS = [
 "ZYGON",
 "ZYMES",
 "ZYMIC",
-"RSHAD",
 "AJRAF"
 ];
