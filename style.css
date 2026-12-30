@@ -2,6 +2,7 @@ body {
   padding-top: 80px;
 }
 body {
+  background: #ffffff;
   text-align: center;
   font-family: "Roboto Slab", serif;
 }
@@ -811,12 +812,18 @@ body.dark .tile:not(.correct):not(.present):not(.absent) {
 }
 
 body.dark #keyboard button:not(.correct):not(.present):not(.absent) {
-  background: #818384;
+  background: #45464a;
   color: #ffffff;
 }
 
+/* Letters that are not in the word fade into the page */
+body.dark #keyboard button.absent {
+  background: #232427;
+  color: #85878d;
+}
+
 body.dark #keyboard button:not(.correct):not(.present):not(.absent):hover {
-  background: #6e6f70;
+  background: #57585d;
 }
 
 body.dark .meaning {
@@ -1299,4 +1306,247 @@ body.dark #code-box .name-box__input {
   font-family: "Roboto Slab", serif;
   font-size: 13px;
   text-align: center;
+}
+
+/* ---------- Tablets and phones: the meaning panel opens to the left, so it stays on screen ---------- */
+@media (max-width: 1000px) {
+  .meaning {
+    left: auto;
+    right: 0;
+    box-sizing: border-box;
+  }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 700px) {
+  /* Tiles use the space that is left after the header and keyboard,
+     but never get so wide that the Expand button falls off the screen */
+  body {
+    --screen: 100vh;
+    --tile: clamp(36px, min((100vw - 108px) / 5, (var(--screen) - 284px) / 6), 60px);
+    margin: 0;
+    padding: 74px 0 12px;
+  }
+
+  /* Header: menu on the left, theme on the right, everything else between them */
+  #top-bar {
+    height: 60px;
+    /* The board scrolls behind the header, not over it */
+    z-index: 10;
+  }
+
+  .menu-open {
+    top: 8px;
+    left: 10px;
+    height: 44px;
+    padding: 0 12px;
+  }
+
+  #theme-toggle {
+    --dimensions: 44px;
+    top: 8px;
+    right: 10px;
+  }
+
+  #message,
+  #tournament-choice,
+  #join-box {
+    max-width: calc(100% - 136px);
+    height: 60px;
+  }
+
+  #message {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+
+  .doodle-container {
+    gap: 4px 8px;
+  }
+
+  #tournament-choice .doodle-title {
+    width: 100%;
+    font-size: 12px;
+    line-height: 1;
+  }
+
+  .doodle-link {
+    padding: 4px 8px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  #join-box .doodle-title {
+    display: none;
+  }
+
+  #join-box .name-box__input {
+    width: min(150px, calc(100vw - 205px));
+  }
+
+  #join-box .name-box__input::placeholder {
+    font-size: 11px;
+  }
+
+  /* The streak / word counter sits in the header, and steps aside for a message */
+  #streak {
+    top: 14px;
+    z-index: 11;
+    left: 0;
+    right: 0;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 3px 12px;
+    font-size: 13px;
+    transform: rotate(2deg);
+  }
+
+  #message:not(:empty) ~ #streak,
+  #tournament-choice:not([hidden]) ~ #streak,
+  #join-box:not([hidden]) ~ #streak {
+    visibility: hidden;
+  }
+
+  /* Game mode buttons live inside the menu, so the board gets the whole screen */
+  #side-menu {
+    padding-top: 20px;
+  }
+
+  #side-menu h2 {
+    margin-bottom: 260px;
+  }
+
+  #side-panel {
+    top: 84px;
+    left: 28px;
+    z-index: 51;
+    gap: 22px;
+    visibility: hidden;
+    transform: translateX(-340px);
+    transition: transform 0.25s ease, visibility 0.25s;
+  }
+
+  #side-menu.open ~ #side-panel {
+    visibility: visible;
+    transform: translateX(0);
+  }
+
+  .comic-brutal-button {
+    width: 160px;
+    height: 44px;
+    font-size: 14px;
+  }
+
+  .tile {
+    box-sizing: border-box;
+    width: var(--tile);
+    height: var(--tile);
+    font-size: calc(var(--tile) * 0.5);
+  }
+
+  .row {
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+
+  /* No room for the word "Expand", so the button is a small ? that turns into an x */
+  .answer-item {
+    margin-left: 7px;
+  }
+
+  .answer-button {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    font-size: 0;
+    border-width: 2px;
+    border-radius: 8px;
+    box-shadow: 2px 2px;
+  }
+
+  .answer-button::before {
+    content: "?";
+    font-size: 17px;
+  }
+
+  .answer-item:has(.meaning:not([hidden])) .answer-button::before {
+    content: "\00d7";
+  }
+
+  .meaning {
+    width: min(300px, calc(100vw - 24px));
+  }
+
+  .meaning-image {
+    max-height: 200px;
+  }
+
+  /* Keyboard: the keys share the screen width */
+  #keyboard {
+    margin-top: 12px;
+    padding: 0 6px;
+  }
+
+  .key-row {
+    gap: 5px;
+  }
+
+  #keyboard button {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0;
+    font-size: 15px;
+    /* Fast typing must not zoom the page */
+    touch-action: manipulation;
+  }
+
+  #keyboard button[data-key="Enter"],
+  #keyboard button[data-key="Backspace"] {
+    flex: 1.6;
+    font-size: 12px;
+  }
+
+  /* The game waits for a name, so ask for it at the top where it can be seen */
+  #name-box {
+    position: fixed;
+    top: 70px;
+    left: 0;
+    right: 0;
+    z-index: 25;
+    margin: 0 auto;
+  }
+
+  .name-box,
+  .leaderboard {
+    width: min(310px, calc(100vw - 24px));
+    translate: 0 0;
+  }
+
+  /* iPhones zoom the whole page into any field with text smaller than 16px */
+  .name-box__input,
+  #code-box .name-box__input {
+    font-size: 16px;
+  }
+}
+
+/* Very small phones: the three game mode choices still fit on one line */
+@media (max-width: 360px) {
+  #tournament-choice .doodle-container {
+    gap: 4px 5px;
+  }
+
+  #tournament-choice .doodle-link {
+    padding: 4px 4px;
+    font-size: 10px;
+  }
+}
+
+/* dvh leaves out the browser's own address bar */
+@supports (height: 100dvh) {
+  @media (max-width: 700px) {
+    body {
+      --screen: 100dvh;
+    }
+  }
 }

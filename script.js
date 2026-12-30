@@ -211,8 +211,9 @@ currentRow = currentRow + 1;
 
 // Does the real work for one key, whether it came from the keyboard or a click
 function processKey(keyName) {
-  // While the name box is open, the game keys wait
+  // While the name box is open, the game keys wait and the cursor moves to the name field
   if (!nameBox.hidden) {
+    nameInput.focus();
     return;
   }
 
@@ -800,6 +801,8 @@ function closeTournamentChoice() {
 document.getElementById("play-tournament").addEventListener("click", function (event) {
   // The button is a link to "#", so stop the page from jumping
   event.preventDefault();
+  // On phones this button is inside the menu, so close it to show the choice
+  closeMenu();
   openTournamentChoice();
   // Take focus off the button so a later Enter doesn't click it again
   this.blur();
@@ -858,7 +861,8 @@ function makeRoomCode(size, seed) {
 
 // Turns a code back into size + seed. Gives null if the code is wrong.
 function readRoomCode(text) {
-  const code = text.trim().toUpperCase();
+  // Drop spaces, quotes and dots that sneak in when a code is copied from a chat
+  const code = text.toUpperCase().replace(/[\s"'.]/g, "");
   if (!/^[AB][0-9A-Z]{1,8}$/.test(code)) {
     return null;
   }
@@ -891,6 +895,13 @@ async function roomExists(id) {
 }
 
 async function joinGame() {
+  // Nothing typed yet, so there is nothing to call wrong
+  if (joinInput.value.trim() === "") {
+    joinInput.focus();
+    return;
+  }
+
+  const typedCode = joinInput.value;
   const room = readRoomCode(joinInput.value);
   if (room === null) {
     joinInput.value = "";
@@ -909,8 +920,13 @@ async function joinGame() {
     }
   } catch (error) {
     console.error("Join error", error);
-    joinInput.placeholder = "Try again";
-    return;
+    // The database rules may not let us look rooms up. The code itself holds the size and
+    // the seed, so the game still works: let the player in. Any other error is a bad connection.
+    if (error.code !== "permission-denied") {
+      joinInput.value = typedCode;
+      joinInput.placeholder = "Try again";
+      return;
+    }
   }
 
   location.href = "index.html?words=" + room.size + "&seed=" + room.seed;
