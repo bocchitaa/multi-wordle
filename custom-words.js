@@ -1,11 +1,5 @@
-const CUSTOM_MEANINGS = {
-  AJRAF: [
-    { partOfSpeech: "Asshole", definition: "Worst ML player you'll encounter." }
-  ],
-  RABBI: [
-    { partOfSpeech: "Will you marry me?", definition: "Please please please", image: "rabbi.jpg", caption: "you and me"}
-  ]
-};
+// Your own words and meanings. Everybody on the website can see them.
+const CUSTOM_MEANINGS = {};
 
 // Make sure every custom word is also in the word lists
 for (const customWord of Object.keys(CUSTOM_MEANINGS)) {

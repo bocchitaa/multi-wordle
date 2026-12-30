@@ -2313,6 +2313,5 @@ const ANSWER_WORDS = [
 "YOUTH",
 "ZEBRA",
 "ZESTY",
-"ZONAL",
-"AJRAF"
+"ZONAL"
 ];
