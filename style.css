@@ -96,6 +96,11 @@ body {
   font-weight: bold;
 }
 
+/* A display rule above would beat the general [hidden] rule, so hidden needs its own here */
+.answer-item[hidden] {
+  display: none;
+}
+
 .answer-button {
   padding: 0.25em 0.7em;
   font-family: inherit;
@@ -167,27 +172,20 @@ body {
   --panel-color: #f1f5f8;
   --shadow-color: rgba(0, 0, 0, 0.75);
 
-  position: fixed;
-  top: 100px;
-  left: 24px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 18px;
-  text-align: left;
-}
-
-#side-panel h1 {
-  margin: 0;
-  font-size: 22px;
+  gap: 22px;
+  margin-bottom: 30px;
+  padding-left: 4px;
 }
 
 .comic-brutal-button {
   position: relative;
   display: inline-block;
-  width: 118px;
-  height: 40px;
-  font-size: 12px;
+  width: 160px;
+  height: 44px;
+  font-size: 14px;
   text-decoration: none;
   cursor: pointer;
   transform: rotate(-2deg);
@@ -567,7 +565,8 @@ body {
   width: 320px;
   max-width: 85vw;
   box-sizing: border-box;
-  padding: 100px 24px 24px;
+  padding: 20px 24px 24px;
+  overflow: hidden auto;
   background: #ffffff;
   border-right: 3px solid black;
   text-align: left;
@@ -581,7 +580,7 @@ body {
 }
 
 #side-menu h2 {
-  margin: 0 0 80px 0;
+  margin: 0 0 24px 0;
 }
 
 .menu-close {
@@ -995,30 +994,23 @@ body.dark .doodle-link:active {
   box-shadow: 1px 1px 0 #818384;
 }
 
-/* ---------- Right side in tournament mode: name box on top, leaderboard below ---------- */
+/* ---------- Tournament part of the menu: room code, name box, scores ---------- */
 
 #right-panel {
-  position: fixed;
-  top: 100px;
-  right: 30px;
-  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  max-height: calc(100vh - 116px);
+  gap: 16px;
+  margin-bottom: 30px;
 }
 
 /* A display rule above would beat the general [hidden] rule, so hidden needs its own here */
-#right-panel[hidden],
-#name-box[hidden] {
+#right-panel[hidden] {
   display: none;
 }
 
 /* Name box: flat, in the green of the game */
 .name-box {
-  width: 310px;
   box-sizing: border-box;
-  translate: -6px 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1061,15 +1053,10 @@ body.dark .doodle-link:active {
 
 /* Leaderboard: the same flat green, with one white bar per player like the name field */
 .leaderboard {
-  width: 310px;
-  box-sizing: border-box;
-  translate: -6px 0;
   min-height: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 10px;
-  background: #ffffff;
   border: none;
   font-family: "Roboto Slab", serif;
   text-align: left;
@@ -1104,7 +1091,7 @@ body.dark .doodle-link:active {
 .leaderboard__columns,
 .leaderboard__row {
   display: grid;
-  grid-template-columns: 18px minmax(0, 1fr) 40px 48px 34px;
+  grid-template-columns: 14px minmax(0, 1fr) 40px 48px 34px;
   column-gap: 4px;
   align-items: center;
 }
@@ -1179,14 +1166,9 @@ body.dark .doodle-link:active {
 }
 
 /* Dark mode: dark panels with the green kept as the border and highlight */
-body.dark .name-box,
-body.dark .leaderboard {
+body.dark .name-box {
   background: #1d1d1f;
   border-color: #5cdb95;
-}
-
-body.dark .leaderboard {
-  background: #121213;
 }
 
 body.dark .name-box__title,
@@ -1235,16 +1217,6 @@ body.dark .leaderboard__empty {
   border-color: #818384;
   background: #2b2b2d;
   color: #a5a29a;
-}
-
-/* Narrow screens: the panel goes under the keyboard instead of floating on the right */
-@media (max-width: 1200px) {
-  #right-panel {
-    position: static;
-    width: fit-content;
-    max-height: none;
-    margin: 30px auto;
-  }
 }
 
 /* Join box: sits in the top bar, same spot as the tournament choice */
@@ -1323,7 +1295,7 @@ body.dark #code-box .name-box__input {
 }
 
 /* ---------- Phones ---------- */
-@media (max-width: 700px) {
+@media (max-width: 799px) {
   /* Tiles use the space that is left after the header and keyboard,
      but never get so wide that the Expand button falls off the screen */
   body {
@@ -1412,36 +1384,6 @@ body.dark #code-box .name-box__input {
     visibility: hidden;
   }
 
-  /* Game mode buttons live inside the menu, so the board gets the whole screen */
-  #side-menu {
-    padding-top: 20px;
-  }
-
-  #side-menu h2 {
-    margin-bottom: 260px;
-  }
-
-  #side-panel {
-    top: 84px;
-    left: 28px;
-    z-index: 51;
-    gap: 22px;
-    visibility: hidden;
-    transform: translateX(-340px);
-    transition: transform 0.25s ease, visibility 0.25s;
-  }
-
-  #side-menu.open ~ #side-panel {
-    visibility: visible;
-    transform: translateX(0);
-  }
-
-  .comic-brutal-button {
-    width: 160px;
-    height: 44px;
-    font-size: 14px;
-  }
-
   .tile {
     box-sizing: border-box;
     width: var(--tile);
@@ -1488,7 +1430,8 @@ body.dark #code-box .name-box__input {
 
   /* Keyboard: the keys share the screen width */
   #keyboard {
-    margin-top: 12px;
+    max-width: 500px;
+    margin: 12px auto 0;
     padding: 0 6px;
   }
 
@@ -1512,22 +1455,6 @@ body.dark #code-box .name-box__input {
     font-size: 12px;
   }
 
-  /* The game waits for a name, so ask for it at the top where it can be seen */
-  #name-box {
-    position: fixed;
-    top: 70px;
-    left: 0;
-    right: 0;
-    z-index: 25;
-    margin: 0 auto;
-  }
-
-  .name-box,
-  .leaderboard {
-    width: min(310px, calc(100vw - 24px));
-    translate: 0 0;
-  }
-
   /* iPhones zoom the whole page into any field with text smaller than 16px */
   .name-box__input,
   #code-box .name-box__input {
@@ -1549,7 +1476,7 @@ body.dark #code-box .name-box__input {
 
 /* dvh leaves out the browser's own address bar */
 @supports (height: 100dvh) {
-  @media (max-width: 700px) {
+  @media (max-width: 799px) {
     body {
       --screen: 100dvh;
     }

@@ -181,7 +181,7 @@ function submitGuess() {
 const guess =getCurrentGuess();
   
   if (!isValidWord(guess)) {
-    showMessage("Not a real guess bro ");
+    showMessage("If that's a word, Earth is flat");
     return;
   }
 
@@ -189,7 +189,10 @@ const guess =getCurrentGuess();
   showMessage("");
 console.log("your guess is " + guess);
   colorGUESS(guess);
-  addAnswerItem(guess, currentRow);
+  // Tournaments have no Expand buttons at all
+  if (!isTournamentMode) {
+    addAnswerItem(guess, currentRow);
+  }
     
   if (guess === answer) {
     showMessage("You won!");
@@ -207,13 +210,20 @@ currentRow = currentRow + 1;
     saveDailyResult(false, MAX_GUESSES);
     finishWord(false, MAX_GUESSES);
   }  
+
+  // The round is over, so the Expand buttons may show now
+  if (gameOver) {
+    for (const item of document.querySelectorAll(".answer-item")) {
+      item.hidden = false;
+    }
+  }
 }
 
 // Does the real work for one key, whether it came from the keyboard or a click
 function processKey(keyName) {
-  // While the name box is open, the game keys wait and the cursor moves to the name field
-  if (!nameBox.hidden) {
-    nameInput.focus();
+  // A tournament needs a name first, so the game keys wait and the cursor moves to the name field
+  if (waitingForName) {
+    askForName();
     return;
   }
 
@@ -254,9 +264,9 @@ function processKey(keyName) {
 
 // Physical keyboard: pass the name of the pressed key to processKey
 function handleKey(event) {
-  // While the name box is open, every key goes into the name field
-  if (!nameBox.hidden) {
-    nameInput.focus();
+  // A tournament needs a name first, so every key goes into the name field
+  if (waitingForName) {
+    askForName();
     return;
   }
   processKey(event.key);
@@ -381,10 +391,12 @@ async function fillMeaning(word, panel) {
   }
 }
 
-// Adds one row for a finished word: the word, an Expand button, a hidden panel
+// Adds one row for a finished word: an Expand button and a hidden panel.
+// The meaning loads right away, but the row stays hidden until the round is over
 function addAnswerItem(word, rowNumber) {
   const item = document.createElement("div");
   item.className = "answer-item";
+  item.hidden = true;
 
   const button = document.createElement("button");
   button.className = "answer-button";
@@ -394,17 +406,12 @@ function addAnswerItem(word, rowNumber) {
   panel.className = "meaning";
   panel.hidden = true;
 
-  // We only ask the dictionary once per word
-  let meaningLoaded = false;
+  fillMeaning(word, panel);
 
   button.addEventListener("click", function () {
     if (panel.hidden) {
       panel.hidden = false;
       button.textContent = "Collapse";
-      if (!meaningLoaded) {
-        fillMeaning(word, panel);
-        meaningLoaded = true;
-      }
     } else {
       panel.hidden = true;
       button.textContent = "Expand";
@@ -652,10 +659,12 @@ function finishWord(won, guessesUsed) {
       0
     );
      saveTournamentResult(seconds);
+    // The scores are in the menu. Open it once the player has read the result
+    setTimeout(openMenu, 3000);
     return;
   }
 
-  // Not the last word: wait for Enter, so the player can read the meaning first
+  // Not the last word: wait for Enter, so the player can see the finished board first
   waitingForNext = true;
   if (won) {
     showMessage("You won! ", "Press Enter for the next word.", 0);
@@ -683,11 +692,6 @@ function startNextWord() {
   // Take the colors off every on-screen key
   for (const key of document.querySelectorAll("#keyboard button")) {
     key.classList.remove("correct", "present", "absent");
-  }
-
-  // Remove the Expand buttons of the old word
-  for (const item of document.querySelectorAll(".answer-item")) {
-    item.remove();
   }
 
   showMessage("");
@@ -801,7 +805,7 @@ function closeTournamentChoice() {
 document.getElementById("play-tournament").addEventListener("click", function (event) {
   // The button is a link to "#", so stop the page from jumping
   event.preventDefault();
-  // On phones this button is inside the menu, so close it to show the choice
+  // This button is inside the menu, so close it to show the choice
   closeMenu();
   openTournamentChoice();
   // Take focus off the button so a later Enter doesn't click it again
@@ -816,20 +820,32 @@ document.addEventListener("keydown", function (event) {
   }
 });
 
-// ---------- Right panel: name box (asked once) above the leaderboard, tournament mode only ----------
+// ---------- Menu in tournament mode: room code, name box and scores ----------
 
 const rightPanel = document.getElementById("right-panel");
-const nameBox = document.getElementById("name-box");
 const nameInput = document.getElementById("name-input");
 
-// Enter saves the name and closes the box. The keys stop here, so the game does not see them.
+// True until a tournament player has given a name
+let waitingForName = isTournamentMode && !localStorage.getItem("playerName");
+nameInput.value = localStorage.getItem("playerName") || "";
+
+// Opens the menu with the cursor in the name field
+function askForName() {
+  openMenu();
+  nameInput.focus();
+}
+
+// Enter saves the name and closes the menu. The name can be changed here at any time.
+// The keys stop here, so the game does not see them.
 nameInput.addEventListener("keydown", function (event) {
   event.stopPropagation();
   if (event.key === "Enter") {
     const name = nameInput.value.trim().slice(0, 12) || "Anonymous";
     localStorage.setItem("playerName", name);
-    nameBox.hidden = true;
+    nameInput.value = name;
+    waitingForName = false;
     nameInput.blur();
+    closeMenu();
     showLeaderboard();
   }
 });
@@ -842,9 +858,9 @@ document.getElementById("refresh-board").addEventListener("click", function () {
 
 if (isTournamentMode) {
   rightPanel.hidden = false;
-  // No saved name yet: the box opens, and the first key press moves the cursor into it
-  if (!localStorage.getItem("playerName")) {
-    nameBox.hidden = false;
+  // No saved name yet: show the name box right away
+  if (waitingForName) {
+    openMenu();
   }
   showLeaderboard().catch(function (error) { console.error("Leaderboard error", error); });
 }

@@ -47,6 +47,63 @@
     <aside id="side-menu" aria-label="Menu">
       <button id="menu-close" class="menu-close" aria-label="Close menu">✕</button>
       <h2>Menu</h2>
+      <!-- Tournament only: room code, your name and the scores -->
+      <div id="right-panel" hidden>
+        <div id="code-box" class="leaderboard">
+          <div class="leaderboard__head">
+            <label class="leaderboard__title" for="room-code">Room code</label>
+            <button id="copy-code" class="leaderboard__refresh" type="button">Copy code</button>
+          </div>
+          <input id="room-code" class="name-box__input" type="text" readonly>
+        </div>
+        <div id="name-box" class="name-box">
+          <label class="name-box__title" for="name-input">Your name</label>
+          <input id="name-input" class="name-box__input" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Type it, then press Enter">
+        </div>
+        <div id="leaderboard" class="leaderboard">
+          <div class="leaderboard__head">
+            <span class="leaderboard__title">Round stats</span>
+            <button id="refresh-board" class="leaderboard__refresh" type="button">Refresh</button>
+          </div>
+          <div class="leaderboard__columns">
+            <span class="leaderboard__column leaderboard__column--name">Name</span>
+            <span class="leaderboard__column">Solved</span>
+            <span class="leaderboard__column">Guesses</span>
+            <span class="leaderboard__column">Time</span>
+          </div>
+          <div id="player-list" class="leaderboard__list"></div>
+        </div>
+      </div>
+      <div id="side-panel">
+        <!-- From Uiverse.io by dopekid_9309 -->
+        <a class="comic-brutal-button" href="index.html">
+          <div class="comic-button-inner">
+            <div class="comic-button-text">Random</div>
+            <div class="comic-halftone-overlay"></div>
+            <div class="comic-ink-splatter"></div>
+          </div>
+          <div class="comic-button-frame"></div>
+          <div class="comic-button-shadow"></div>
+        </a>
+        <a class="comic-brutal-button" href="index.html?daily">
+          <div class="comic-button-inner">
+            <div class="comic-button-text">Daily</div>
+            <div class="comic-halftone-overlay"></div>
+            <div class="comic-ink-splatter"></div>
+          </div>
+          <div class="comic-button-frame"></div>
+          <div class="comic-button-shadow"></div>
+        </a>
+        <a class="comic-brutal-button" id="play-tournament" href="#">
+          <div class="comic-button-inner">
+            <div class="comic-button-text">Tournament</div>
+            <div class="comic-halftone-overlay"></div>
+            <div class="comic-ink-splatter"></div>
+          </div>
+          <div class="comic-button-frame"></div>
+          <div class="comic-button-shadow"></div>
+        </a>
+      </div>
       <!-- From Uiverse.io by wilsondesouza -->
       <ul class="example-2">
         <li class="icon-content">
@@ -100,36 +157,6 @@
           <a class="doodle-link link-five" id="join-go" href="#">Join</a>
         </li>
       </ul>
-    </div>
-    <div id="side-panel">
-      <!-- From Uiverse.io by dopekid_9309 -->
-      <a class="comic-brutal-button" href="index.html">
-        <div class="comic-button-inner">
-          <div class="comic-button-text">Random</div>
-          <div class="comic-halftone-overlay"></div>
-          <div class="comic-ink-splatter"></div>
-        </div>
-        <div class="comic-button-frame"></div>
-        <div class="comic-button-shadow"></div>
-      </a>
-      <a class="comic-brutal-button" href="index.html?daily">
-        <div class="comic-button-inner">
-          <div class="comic-button-text">Daily</div>
-          <div class="comic-halftone-overlay"></div>
-          <div class="comic-ink-splatter"></div>
-        </div>
-        <div class="comic-button-frame"></div>
-        <div class="comic-button-shadow"></div>
-      </a>
-      <a class="comic-brutal-button" id="play-tournament" href="#">
-        <div class="comic-button-inner">
-          <div class="comic-button-text">Tournament</div>
-          <div class="comic-halftone-overlay"></div>
-          <div class="comic-ink-splatter"></div>
-        </div>
-        <div class="comic-button-frame"></div>
-        <div class="comic-button-shadow"></div>
-      </a>
     </div>
              <p id="message"></p>
              <p id="streak"></p>
@@ -212,32 +239,6 @@
         <button data-key="N">N</button>
         <button data-key="M">M</button>
         <button data-key="Backspace">Del</button>
-      </div>
-    </div>
-    <div id="right-panel" hidden>
-      <div id="code-box" class="leaderboard">
-        <div class="leaderboard__head">
-          <label class="leaderboard__title" for="room-code">Room code</label>
-          <button id="copy-code" class="leaderboard__refresh" type="button">Copy code</button>
-        </div>
-        <input id="room-code" class="name-box__input" type="text" readonly>
-      </div>
-      <div id="name-box" class="name-box" hidden>
-        <label class="name-box__title" for="name-input">Your name</label>
-        <input id="name-input" class="name-box__input" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Type it, then press Enter">
-      </div>
-      <div id="leaderboard" class="leaderboard">
-        <div class="leaderboard__head">
-          <span class="leaderboard__title">Round stats</span>
-          <button id="refresh-board" class="leaderboard__refresh" type="button">Refresh</button>
-        </div>
-        <div class="leaderboard__columns">
-          <span class="leaderboard__column leaderboard__column--name">Name</span>
-          <span class="leaderboard__column">Solved</span>
-          <span class="leaderboard__column">Guesses</span>
-          <span class="leaderboard__column">Time</span>
-        </div>
-        <div id="player-list" class="leaderboard__list"></div>
       </div>
     </div>
     <script src="answers.js"></script>
