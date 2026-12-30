@@ -1008,14 +1008,14 @@ body.dark .doodle-link:active {
   display: none;
 }
 
-/* Name box: flat, in the green of the game */
+/* Name box: flat and white, with a black frame */
 .name-box {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 6px;
   padding: 10px;
-  background: #5cdb95;
+  background: #ffffff;
   border: 3px solid #000000;
   font-family: "Roboto Slab", serif;
   text-align: left;
@@ -1047,11 +1047,7 @@ body.dark .doodle-link:active {
   font-weight: 600;
 }
 
-.name-box__input:focus {
-  background: #fff7c2;
-}
-
-/* Leaderboard: the same flat green, with one white bar per player like the name field */
+/* Leaderboard: one bar per player */
 .leaderboard {
   min-height: 0;
   display: flex;
@@ -1134,7 +1130,7 @@ body.dark .doodle-link:active {
   color: #000000;
 }
 
-/* Your own rows light up in the same pale yellow as the name field */
+/* Your own rows light up in pale yellow */
 .leaderboard__row--me {
   background: #fff7c2;
 }
